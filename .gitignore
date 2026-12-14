@@ -10,7 +10,9 @@ __pycache__/
 .Python
 build/
 develop-eggs/
-dist/
+/dist/*
+!/dist/*.whl
+!/dist/SHA256SUMS
 downloads/
 eggs/
 .eggs/
@@ -221,3 +223,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Scientific outputs and heavy intermediate data
+runs/
+outputs/
+*.hdf5
+*.h5
+*.npy
+*.npz
+!src/huckeltherm/data/*.npz
+*.log
+*.pbs.o*
+*.pbs.e*
+*.aux
+*.out
+*.toc
+*.synctex.gz
+!docs/User_Guide.pdf

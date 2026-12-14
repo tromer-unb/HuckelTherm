@@ -1,0 +1,143 @@
+{
+  "status": "transport complete",
+  "input_cif": "<research-root>/graphene.extxyz",
+  "input_sha256": "b34b1f688e84d9d8e5913ee162329d2855863b7e0e9e5c3bbddf9326bf15b989",
+  "model": "carbon2d_sp2_v1",
+  "backend": "stream",
+  "coordination": [
+    3,
+    3
+  ],
+  "parameters": {
+    "domain": "planar three-coordinate carbon",
+    "electronic": {
+      "Ep": -12.219036,
+      "Es": -14.94797,
+      "K": 2.794482918211961,
+      "coeff": [
+        1.0,
+        0.122073
+      ],
+      "zeta_p": [
+        2.272368,
+        0.853153
+      ],
+      "zeta_s": 2.731925
+    },
+    "numerics": {
+      "cutoff_A": 11,
+      "force_overlap_step_A": 0.0001,
+      "overlap_grid": 521,
+      "smearing_eV": 0.05
+    },
+    "repulsion": {
+      "A_eV": 24.69426698869781,
+      "type": "overlap_norm"
+    },
+    "source": "electronic2d/pdz_protocols/family_graphene/calibration.json",
+    "training_structures": [
+      "graphene",
+      "octagraphene",
+      "bpn"
+    ],
+    "version": "1.0.0"
+  },
+  "FC2": [
+    8,
+    8,
+    1
+  ],
+  "FC3": [
+    6,
+    6,
+    1
+  ],
+  "k": [
+    24,
+    24,
+    1
+  ],
+  "h2": 0.001,
+  "h3": 0.03,
+  "FC3_cutoff_A": null,
+  "thickness_A": 3.35,
+  "temperatures": [
+    300.0
+  ],
+  "versions": {
+    "phonopy": "4.7.2",
+    "phono3py": "4.7.0"
+  },
+  "results": [
+    {
+      "q": 15,
+      "method": "rta",
+      "temperature_K": [
+        300.0
+      ],
+      "kappa_W_mK": [
+        [
+          609.462181523787,
+          609.462182328635,
+          0.0,
+          0.0,
+          0.0,
+          1.779753099749982e-06
+        ]
+      ],
+      "sheet_conductance_W_K": [
+        [
+          2.0416983081046865e-07,
+          2.041698310800927e-07,
+          0.0,
+          0.0,
+          0.0,
+          5.962172884162439e-16
+        ]
+      ]
+    },
+    {
+      "q": 15,
+      "method": "lbte",
+      "temperature_K": [
+        300.0
+      ],
+      "kappa_W_mK": [
+        [
+          2588.0947234289215,
+          2588.0947268467276,
+          0.0,
+          -1.1425935969808612e-28,
+          -1.191054711130632e-28,
+          7.557761155131743e-06
+        ]
+      ],
+      "sheet_conductance_W_K": [
+        [
+          8.670117323486888e-07,
+          8.670117334936539e-07,
+          0.0,
+          -3.8276885498858856e-38,
+          -3.9900332822876174e-38,
+          2.531849986969134e-15
+        ]
+      ],
+      "min_collision_eigenvalue": -1.6919997397968277e-16,
+      "negative_collision_eigenvalues": 0,
+      "valid_collision": true
+    }
+  ],
+  "skipped": [],
+  "fixed_geometry_max_force": 2.74164718635638e-07,
+  "near_Gamma_min_THz": 0.002642073223108657,
+  "harmonic_meshes": [
+    {
+      "q": 15,
+      "min_nonGamma_THz": 0.44620088044956124,
+      "negative_nonGamma": 0
+    }
+  ],
+  "long_wave_warning": false,
+  "FC3_configurations": 374,
+  "FC3_nonempty_configurations": 374
+}

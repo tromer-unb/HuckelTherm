@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "huckeltherm"
+version = "1.0.0rc1"
+description = "Extended Hückel electronic structure for phonon and lattice thermal transport"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "HuckelTherm contributors"}]
+dependencies = ["numpy>=1.24", "scipy>=1.10", "ase>=3.22", "phonopy==4.7.2", "phono3py==4.7.0"]
+keywords = ["extended-huckel", "phonons", "thermal-conductivity", "boltzmann-transport", "materials-science"]
+classifiers = ["Development Status :: 4 - Beta", "Intended Audience :: Science/Research", "Programming Language :: Python :: 3", "Topic :: Scientific/Engineering :: Physics"]
+[project.urls]
+Repository = "https://github.com/tromer-unb/HuckelTherm"
+Documentation = "https://github.com/tromer-unb/HuckelTherm/tree/main/docs"
+Issues = "https://github.com/tromer-unb/HuckelTherm/issues"
+[project.scripts]
+huckeltherm = "huckeltherm.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.setuptools.package-data]
+huckeltherm = ["models/*.json", "data/*.npz"]
+"huckeltherm._eht" = ["eht_parms.dat", "LICENSE", "LICENSE.txt", "THIRD_PARTY_NOTICES.md"]
+

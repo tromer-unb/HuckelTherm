@@ -1,0 +1,158 @@
+{
+  "status": "complete",
+  "ranks": 16,
+  "tasks": 16,
+  "wall_seconds": 20.0989,
+  "hosts": [
+    "LCCMat-4",
+    "LCCMat-8"
+  ],
+  "rank_details": [
+    {
+      "rank": 0,
+      "size": 16,
+      "host": "LCCMat-4",
+      "tasks": [
+        0
+      ],
+      "seconds": 5.6641962779685855
+    },
+    {
+      "rank": 1,
+      "size": 16,
+      "host": "LCCMat-4",
+      "tasks": [
+        1
+      ],
+      "seconds": 4.1839286150061525
+    },
+    {
+      "rank": 2,
+      "size": 16,
+      "host": "LCCMat-4",
+      "tasks": [
+        2
+      ],
+      "seconds": 4.122488357999828
+    },
+    {
+      "rank": 3,
+      "size": 16,
+      "host": "LCCMat-4",
+      "tasks": [
+        3
+      ],
+      "seconds": 4.255890898988582
+    },
+    {
+      "rank": 4,
+      "size": 16,
+      "host": "LCCMat-4",
+      "tasks": [
+        4
+      ],
+      "seconds": 3.9345551160513423
+    },
+    {
+      "rank": 5,
+      "size": 16,
+      "host": "LCCMat-4",
+      "tasks": [
+        5
+      ],
+      "seconds": 4.277175833005458
+    },
+    {
+      "rank": 6,
+      "size": 16,
+      "host": "LCCMat-4",
+      "tasks": [
+        6
+      ],
+      "seconds": 4.238843426050153
+    },
+    {
+      "rank": 7,
+      "size": 16,
+      "host": "LCCMat-4",
+      "tasks": [
+        7
+      ],
+      "seconds": 4.175781607045792
+    },
+    {
+      "rank": 8,
+      "size": 16,
+      "host": "LCCMat-8",
+      "tasks": [
+        8
+      ],
+      "seconds": 4.421084154979326
+    },
+    {
+      "rank": 9,
+      "size": 16,
+      "host": "LCCMat-8",
+      "tasks": [
+        9
+      ],
+      "seconds": 2.859467794012744
+    },
+    {
+      "rank": 10,
+      "size": 16,
+      "host": "LCCMat-8",
+      "tasks": [
+        10
+      ],
+      "seconds": 2.7709603889961727
+    },
+    {
+      "rank": 11,
+      "size": 16,
+      "host": "LCCMat-8",
+      "tasks": [
+        11
+      ],
+      "seconds": 2.826913599972613
+    },
+    {
+      "rank": 12,
+      "size": 16,
+      "host": "LCCMat-8",
+      "tasks": [
+        12
+      ],
+      "seconds": 2.7013648389838636
+    },
+    {
+      "rank": 13,
+      "size": 16,
+      "host": "LCCMat-8",
+      "tasks": [
+        13
+      ],
+      "seconds": 2.8065469180000946
+    },
+    {
+      "rank": 14,
+      "size": 16,
+      "host": "LCCMat-8",
+      "tasks": [
+        14
+      ],
+      "seconds": 2.7186452739988454
+    },
+    {
+      "rank": 15,
+      "size": 16,
+      "host": "LCCMat-8",
+      "tasks": [
+        15
+      ],
+      "seconds": 2.853474168048706
+    }
+  ],
+  "energy_max_error_eV": 0.0,
+  "force_max_error_eV_A": 0.0
+}

@@ -1,0 +1,751 @@
+{
+  "graphene": {
+    "source": "electronic2d/pdz_protocols/family_graphene/transport/report.json",
+    "sha256": "abdeb862967164384b713c93e6cd888db97652111d09b161edc7a5fdecc52471",
+    "status": "transport complete",
+    "results": [
+      {
+        "q": 15,
+        "method": "rta",
+        "temperature_K": [
+          300.0
+        ],
+        "kappa_W_mK": [
+          [
+            609.3701644502323,
+            609.3701652549585,
+            0.0,
+            0.0,
+            0.0,
+            1.779484393245337e-06
+          ]
+        ],
+        "sheet_conductance_W_K": [
+          [
+            2.0413900509082784e-07,
+            2.041390053604111e-07,
+            0.0,
+            0.0,
+            0.0,
+            5.96127271737188e-16
+          ]
+        ]
+      },
+      {
+        "q": 15,
+        "method": "lbte",
+        "temperature_K": [
+          300.0
+        ],
+        "kappa_W_mK": [
+          [
+            2589.496535139377,
+            2589.496538559033,
+            0.0,
+            1.844730215924727e-29,
+            -2.497623686477676e-28,
+            7.561854738931783e-06
+          ]
+        ],
+        "sheet_conductance_W_K": [
+          [
+            8.674813392716913e-07,
+            8.674813404172761e-07,
+            0.0,
+            6.179846223347836e-39,
+            -8.367039349700216e-38,
+            2.5332213375421476e-15
+          ]
+        ],
+        "min_collision_eigenvalue": -1.495284032001769e-16,
+        "negative_collision_eigenvalues": 0,
+        "valid_collision": true
+      },
+      {
+        "q": 21,
+        "method": "rta",
+        "temperature_K": [
+          300.0
+        ],
+        "kappa_W_mK": [
+          [
+            617.5201270805281,
+            617.5201278960169,
+            0.0,
+            0.0,
+            0.0,
+            1.8032839360404576e-06
+          ]
+        ],
+        "sheet_conductance_W_K": [
+          [
+            2.0686924257197695e-07,
+            2.068692428451657e-07,
+            0.0,
+            0.0,
+            0.0,
+            6.041001185735533e-16
+          ]
+        ]
+      },
+      {
+        "q": 21,
+        "method": "lbte",
+        "temperature_K": [
+          300.0
+        ],
+        "kappa_W_mK": [
+          [
+            3126.2715723190104,
+            3126.2715764475256,
+            0.0,
+            -2.132980123432673e-28,
+            -7.803854238977189e-28,
+            9.129346640691683e-06
+          ]
+        ],
+        "sheet_conductance_W_K": [
+          [
+            1.0473009767268685e-06,
+            1.047300978109921e-06,
+            0.0,
+            -7.145483413499455e-38,
+            -2.6142911700573587e-37,
+            3.058331124631714e-15
+          ]
+        ],
+        "min_collision_eigenvalue": -2.8144218908376497e-16,
+        "negative_collision_eigenvalues": 0,
+        "valid_collision": true
+      },
+      {
+        "q": 31,
+        "method": "rta",
+        "temperature_K": [
+          300.0
+        ],
+        "kappa_W_mK": [
+          [
+            629.9954126479489,
+            629.9954134799127,
+            0.0,
+            0.0,
+            0.0,
+            1.8397142988366101e-06
+          ]
+        ],
+        "sheet_conductance_W_K": [
+          [
+            2.1104846323706288e-07,
+            2.1104846351577076e-07,
+            0.0,
+            0.0,
+            0.0,
+            6.163042901102644e-16
+          ]
+        ]
+      },
+      {
+        "q": 31,
+        "method": "lbte",
+        "temperature_K": [
+          300.0
+        ],
+        "kappa_W_mK": [
+          [
+            3733.821876284085,
+            3733.8218812149244,
+            0.0,
+            -1.813047228593276e-28,
+            5.633311278091721e-28,
+            1.0903516663439208e-05
+          ]
+        ],
+        "sheet_conductance_W_K": [
+          [
+            1.2508303285551685e-06,
+            1.2508303302069997e-06,
+            0.0,
+            -6.073708215787476e-38,
+            1.887159278160727e-37,
+            3.652678082252135e-15
+          ]
+        ],
+        "min_collision_eigenvalue": -4.3594764317752196e-16,
+        "negative_collision_eigenvalues": 0,
+        "valid_collision": true
+      }
+    ],
+    "near_Gamma_min_THz": 0.0026420732596321083
+  },
+  "octagraphene": {
+    "source": "electronic2d/pdz_protocols/family_octagraphene/transport/report.json",
+    "sha256": "a366711660433fad78a6a3ef76dea39f70886ae9f3fe13763df8ffcee024e1fe",
+    "status": "transport complete",
+    "results": [
+      {
+        "q": 15,
+        "method": "rta",
+        "temperature_K": [
+          300.0
+        ],
+        "kappa_W_mK": [
+          [
+            245.11106762106073,
+            245.1110676158935,
+            0.0,
+            0.0,
+            0.0,
+            1.4829340135022393e-09
+          ]
+        ],
+        "sheet_conductance_W_K": [
+          [
+            8.211220765305536e-08,
+            8.211220765132433e-08,
+            0.0,
+            0.0,
+            0.0,
+            4.967828945232502e-19
+          ]
+        ]
+      },
+      {
+        "q": 15,
+        "method": "lbte",
+        "temperature_K": [
+          300.0
+        ],
+        "kappa_W_mK": [
+          [
+            444.4733132198405,
+            444.4733132104707,
+            0.0,
+            -5.682474785223547e-28,
+            -5.711480770337076e-29,
+            2.689079847142977e-09
+          ]
+        ],
+        "sheet_conductance_W_K": [
+          [
+            1.488985599286466e-07,
+            1.4889855992550767e-07,
+            0.0,
+            -1.903629053049888e-37,
+            -1.9133460580629204e-38,
+            9.008417487928973e-19
+          ]
+        ],
+        "min_collision_eigenvalue": -6.004940898864383e-16,
+        "negative_collision_eigenvalues": 0,
+        "valid_collision": true
+      },
+      {
+        "q": 21,
+        "method": "rta",
+        "temperature_K": [
+          300.0
+        ],
+        "kappa_W_mK": [
+          [
+            246.85543336546428,
+            246.85543336026026,
+            0.0,
+            0.0,
+            0.0,
+            1.4934861341889821e-09
+          ]
+        ],
+        "sheet_conductance_W_K": [
+          [
+            8.269657017743054e-08,
+            8.26965701756872e-08,
+            0.0,
+            0.0,
+            0.0,
+            5.00317854953309e-19
+          ]
+        ]
+      },
+      {
+        "q": 21,
+        "method": "lbte",
+        "temperature_K": [
+          300.0
+        ],
+        "kappa_W_mK": [
+          [
+            494.4380506689896,
+            494.43805065856645,
+            0.0,
+            -2.66307841920798e-27,
+            1.4157740221450432e-28,
+            2.991371915582578e-09
+          ]
+        ],
+        "sheet_conductance_W_K": [
+          [
+            1.6563674697411152e-07,
+            1.6563674697061976e-07,
+            0.0,
+            -8.921312704346733e-37,
+            4.742842974185896e-38,
+            1.0021095917201636e-18
+          ]
+        ],
+        "min_collision_eigenvalue": -8.710397263873174e-16,
+        "negative_collision_eigenvalues": 0,
+        "valid_collision": true
+      },
+      {
+        "q": 31,
+        "method": "rta",
+        "temperature_K": [
+          300.0
+        ],
+        "kappa_W_mK": [
+          [
+            246.73318372026142,
+            246.73318371506073,
+            0.0,
+            0.0,
+            0.0,
+            1.4927461805659326e-09
+          ]
+        ],
+        "sheet_conductance_W_K": [
+          [
+            8.265561654628758e-08,
+            8.265561654454535e-08,
+            0.0,
+            0.0,
+            0.0,
+            5.000699704895875e-19
+          ]
+        ]
+      },
+      {
+        "q": 31,
+        "method": "lbte",
+        "temperature_K": [
+          300.0
+        ],
+        "kappa_W_mK": [
+          [
+            525.7020180177154,
+            525.7020180066329,
+            0.0,
+            -3.186916857736486e-27,
+            -3.6293800469910854e-27,
+            3.180520664029512e-09
+          ]
+        ],
+        "sheet_conductance_W_K": [
+          [
+            1.761101760359347e-07,
+            1.7611017603222204e-07,
+            0.0,
+            -1.0676171473417227e-36,
+            -1.2158423157420137e-36,
+            1.0654744224498866e-18
+          ]
+        ],
+        "min_collision_eigenvalue": -1.3139452788781953e-15,
+        "negative_collision_eigenvalues": 0,
+        "valid_collision": true
+      }
+    ],
+    "near_Gamma_min_THz": 0.0008778579365408986
+  },
+  "bpn": {
+    "source": "electronic2d/pdz_protocols/family_bpn/transport/report.json",
+    "sha256": "f2b88562b8765d83d0d3cf543515adfa5c1a9c94c1b5641939aa42a1311f0bff",
+    "status": "transport complete",
+    "results": [
+      {
+        "q": 15,
+        "method": "rta",
+        "temperature_K": [
+          300.0
+        ],
+        "kappa_W_mK": [
+          [
+            265.10411706312834,
+            200.79516903027746,
+            0.0,
+            0.0,
+            0.0,
+            -6.193563540779779e-10
+          ]
+        ],
+        "sheet_conductance_W_K": [
+          [
+            8.880987921614801e-08,
+            6.726638162514295e-08,
+            0.0,
+            0.0,
+            0.0,
+            -2.074843786161226e-19
+          ]
+        ]
+      },
+      {
+        "q": 15,
+        "method": "lbte",
+        "temperature_K": [
+          300.0
+        ],
+        "kappa_W_mK": [
+          [
+            498.47410997860567,
+            325.9540045706197,
+            0.0,
+            0.0,
+            0.0,
+            -1.097935804588116e-09
+          ]
+        ],
+        "sheet_conductance_W_K": [
+          [
+            1.669888268428329e-07,
+            1.0919459153115761e-07,
+            0.0,
+            0.0,
+            0.0,
+            -3.678084945370189e-19
+          ]
+        ],
+        "min_collision_eigenvalue": -2.5881098235655087e-15,
+        "negative_collision_eigenvalues": 0,
+        "valid_collision": true
+      },
+      {
+        "q": 21,
+        "method": "rta",
+        "temperature_K": [
+          300.0
+        ],
+        "kappa_W_mK": [
+          [
+            265.6765382631402,
+            199.66196405824235,
+            0.0,
+            0.0,
+            0.0,
+            -6.1866852470687e-10
+          ]
+        ],
+        "sheet_conductance_W_K": [
+          [
+            8.900164031815196e-08,
+            6.68867579595112e-08,
+            0.0,
+            0.0,
+            0.0,
+            -2.0725395577680145e-19
+          ]
+        ]
+      },
+      {
+        "q": 21,
+        "method": "lbte",
+        "temperature_K": [
+          300.0
+        ],
+        "kappa_W_mK": [
+          [
+            521.9460984048441,
+            337.02130773537203,
+            0.0,
+            0.0,
+            0.0,
+            -1.1441063296550821e-09
+          ]
+        ],
+        "sheet_conductance_W_K": [
+          [
+            1.7485194296562279e-07,
+            1.1290213809134964e-07,
+            0.0,
+            0.0,
+            0.0,
+            -3.832756204344525e-19
+          ]
+        ],
+        "min_collision_eigenvalue": -2.4829713138151616e-15,
+        "negative_collision_eigenvalues": 0,
+        "valid_collision": true
+      },
+      {
+        "q": 31,
+        "method": "rta",
+        "temperature_K": [
+          300.0
+        ],
+        "kappa_W_mK": [
+          [
+            265.0157288955496,
+            199.6907294094095,
+            0.0,
+            0.0,
+            0.0,
+            -6.178081636441348e-10
+          ]
+        ],
+        "sheet_conductance_W_K": [
+          [
+            8.878026918000913e-08,
+            6.689639435215219e-08,
+            0.0,
+            0.0,
+            0.0,
+            -2.0696573482078517e-19
+          ]
+        ]
+      },
+      {
+        "q": 31,
+        "method": "lbte",
+        "temperature_K": [
+          300.0
+        ],
+        "kappa_W_mK": [
+          [
+            559.1913263141851,
+            362.2783916546328,
+            0.0,
+            0.0,
+            0.0,
+            -1.2273081453962897e-09
+          ]
+        ],
+        "sheet_conductance_W_K": [
+          [
+            1.87329094315252e-07,
+            1.2136326120430198e-07,
+            0.0,
+            0.0,
+            0.0,
+            -4.1114822870775705e-19
+          ]
+        ],
+        "min_collision_eigenvalue": -0.03470389166067382,
+        "negative_collision_eigenvalues": 2,
+        "valid_collision": false
+      }
+    ],
+    "near_Gamma_min_THz": -2.77791143267757e-05
+  },
+  "phagraphene": {
+    "source": "electronic2d/pdz_protocols/family_pha/transport_8x8/report.json",
+    "sha256": "751acdd811a489b3f26c95659ff5f3b960210975be75e9b2b2321c148584e4de",
+    "status": "transport complete",
+    "results": [
+      {
+        "q": 11,
+        "method": "RTA",
+        "kxx": 174.9000447135864,
+        "kyy": 149.96155962403193,
+        "min_nonGamma": 0.02125491579322114
+      },
+      {
+        "q": 11,
+        "method": "LBTE",
+        "kxx": 353.5748635058337,
+        "kyy": 224.098260540944,
+        "min_nonGamma": 0.02125491579322114,
+        "negative": 0,
+        "valid_collision": true,
+        "eig_min": -9.937016932792686e-16
+      },
+      {
+        "q": 15,
+        "method": "RTA",
+        "kxx": 173.01946555011915,
+        "kyy": 144.3305350523379,
+        "min_nonGamma": 0.011251240320778049
+      },
+      {
+        "q": 15,
+        "method": "LBTE",
+        "kxx": 371.30382774308805,
+        "kyy": 227.95661585634102,
+        "min_nonGamma": 0.011251240320778049,
+        "negative": 0,
+        "valid_collision": true,
+        "eig_min": -1.2916183296965532e-15
+      },
+      {
+        "q": 21,
+        "method": "RTA",
+        "kxx": 172.16057311303186,
+        "kyy": 143.76002568643725,
+        "min_nonGamma": 0.005634705109574053
+      },
+      {
+        "q": 21,
+        "method": "LBTE",
+        "kxx": 353.26318652764047,
+        "kyy": 236.53660229126535,
+        "min_nonGamma": 0.005634705109574053,
+        "negative": 4,
+        "valid_collision": false,
+        "eig_min": -0.020465941071933995
+      },
+      {
+        "q": 31,
+        "method": "RTA",
+        "kxx": 168.84757626058965,
+        "kyy": 141.3523289078371,
+        "min_nonGamma": 0.0024947703084184755
+      }
+    ],
+    "near_Gamma_min_THz": -0.00012038815265152025
+  },
+  "gamma_graphyne": {
+    "source": "allotropes2d/gamma_graphyne_short_bte/report.json",
+    "sha256": "25647cd40225a64051172d839824b7d5405774141d0275f7aca300107447baa3",
+    "status": "transport complete",
+    "results": [
+      {
+        "q": 11,
+        "method": "RTA",
+        "kxx": 33.158420768631935,
+        "kyy": 33.15842088229856,
+        "min_nonGamma": 0.07731170775939047
+      },
+      {
+        "q": 11,
+        "method": "LBTE",
+        "kxx": 46.19259736592177,
+        "kyy": 46.192597524269345,
+        "min_nonGamma": 0.07731170775939047,
+        "negative": 0,
+        "valid_collision": true,
+        "eig_min": -1.2019036368835076e-15
+      },
+      {
+        "q": 15,
+        "method": "RTA",
+        "kxx": 32.412138487869775,
+        "kyy": 32.41213859897816,
+        "min_nonGamma": 0.041606573445514876
+      },
+      {
+        "q": 15,
+        "method": "LBTE",
+        "kxx": 47.91265224737255,
+        "kyy": 47.91265241161647,
+        "min_nonGamma": 0.041606573445514876,
+        "negative": 0,
+        "valid_collision": true,
+        "eig_min": -2.1725684999495334e-15
+      },
+      {
+        "q": 21,
+        "method": "RTA",
+        "kxx": 32.98938251235763,
+        "kyy": 32.9893826254449,
+        "min_nonGamma": 0.02123231320662418
+      },
+      {
+        "q": 21,
+        "method": "LBTE",
+        "kxx": 52.56391958684154,
+        "kyy": 52.563919767029894,
+        "min_nonGamma": 0.02123231320662418,
+        "negative": 0,
+        "valid_collision": true,
+        "eig_min": -4.910473148224965e-10
+      },
+      {
+        "q": 31,
+        "method": "RTA",
+        "kxx": 33.161465481423456,
+        "kyy": 33.16146559510056,
+        "min_nonGamma": 0.009739673910894538
+      }
+    ],
+    "near_Gamma_min_THz": -1.186584405816177e-05
+  },
+  "cey": {
+    "source": "allotropes2d/cey_joint_k24_fc3_n3/report.json",
+    "sha256": "2d9a847728713b7fd8926f9639025f77f2fb118e8c6fb991edb6c92dba86a514",
+    "status": "transport complete",
+    "results": [
+      {
+        "q": 11,
+        "method": "RTA",
+        "kxx": 5.294239640578867,
+        "kyy": 15.846637881005224,
+        "min_nonGamma": 0.021035585882023415,
+        "min_nonGamma_n4": 0.02078826916559199,
+        "exploratory": false
+      },
+      {
+        "q": 11,
+        "method": "LBTE",
+        "kxx": 8.912595428466801,
+        "kyy": 27.416439961337925,
+        "min_nonGamma": 0.021035585882023415,
+        "min_nonGamma_n4": 0.02078826916559199,
+        "exploratory": false,
+        "negative": 0,
+        "valid_collision": true,
+        "eig_min": -9.114208686203758e-15
+      },
+      {
+        "q": 15,
+        "method": "RTA",
+        "kxx": 5.26271771809489,
+        "kyy": 15.76098730243012,
+        "min_nonGamma": 0.011306993582638227,
+        "min_nonGamma_n4": 0.011027878194860985,
+        "exploratory": false
+      },
+      {
+        "q": 15,
+        "method": "LBTE",
+        "kxx": 9.603233877794956,
+        "kyy": 25.640491891713904,
+        "min_nonGamma": 0.011306993582638227,
+        "min_nonGamma_n4": 0.011027878194860985,
+        "exploratory": false,
+        "negative": 0,
+        "valid_collision": true,
+        "eig_min": -1.2255146429828826e-14
+      },
+      {
+        "q": 21,
+        "method": "RTA",
+        "kxx": 5.139925402155266,
+        "kyy": 15.733888872379035,
+        "min_nonGamma": 0.005755521474082365,
+        "min_nonGamma_n4": 0.005453448383318143,
+        "exploratory": false
+      },
+      {
+        "q": 21,
+        "method": "LBTE",
+        "kxx": 9.747093104951238,
+        "kyy": 25.19141576419235,
+        "min_nonGamma": 0.005755521474082365,
+        "min_nonGamma_n4": 0.005453448383318143,
+        "exploratory": false,
+        "negative": 0,
+        "valid_collision": true,
+        "eig_min": -2.0796379993153605e-14
+      },
+      {
+        "q": 31,
+        "method": "RTA",
+        "kxx": 4.970788534074806,
+        "kyy": 15.620421867858347,
+        "min_nonGamma": 0.0026239405837694563,
+        "min_nonGamma_n4": 0.002297092812020358,
+        "exploratory": false
+      }
+    ],
+    "near_Gamma_min_THz": -5.4980986817577976e-05
+  }
+}

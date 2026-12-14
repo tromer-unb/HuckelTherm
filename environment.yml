@@ -1,0 +1,9 @@
+name: huckeltherm
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - pip
+# Run "python -m pip install dist/huckeltherm-1.0.0rc1-py3-none-any.whl"
+# from the repository root after activating this environment.
+

@@ -1,0 +1,301 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=19mm,top=22mm,bottom=20mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,xcolor,graphicx,fancyhdr,hyperref,listings}
+\definecolor{navy}{HTML}{0B192C}
+\definecolor{teal}{HTML}{008C91}
+\definecolor{muted}{HTML}{526879}
+\definecolor{light}{HTML}{F0F5F7}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={HuckelTherm User Guide},pdfauthor={HuckelTherm contributors}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\sffamily\bfseries\color{navy}HuckelTherm}\fancyhead[R]{\sffamily\small\color{muted}USER GUIDE / 1.0.0rc1}
+\fancyfoot[L]{\sffamily\small\color{muted}Research release candidate \textbullet\ December 2026}\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\renewcommand{\familydefault}{\sfdefault}
+\lstset{basicstyle=\ttfamily\small,backgroundcolor=\color{light},frame=single,rulecolor=\color{light},breaklines=true,columns=fullflexible,keepspaces=true,xleftmargin=3pt,xrightmargin=3pt,aboveskip=7pt,belowskip=7pt,showstringspaces=false}
+\newcommand{\chaptertitle}[2]{\noindent{\color{teal}\large\bfseries #1}\par\vspace{1mm}{\color{navy}\huge\bfseries #2}\par\vspace{3mm}\textcolor{teal}{\rule{\linewidth}{1.2pt}}\par}
+\newcommand{\note}[1]{\par\smallskip\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{Note.} #1}}\par\smallskip}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{14mm}
+{\color{teal}\large\bfseries SCIENTIFIC SOFTWARE / USER MANUAL}\par\vspace{10mm}
+{\color{navy}\fontsize{43}{48}\selectfont\bfseries HuckelTherm}\par
+{\color{teal}\LARGE From electronic structure to thermal transport}\par
+\vspace{8mm}
+\textcolor{teal}{\rule{\linewidth}{3pt}}\par
+\vspace{7mm}
+{\Large Installation, reproducible workflows, physical models and numerical diagnostics}\par
+\vspace{8mm}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{Version} & 1.0.0rc1 --- research release candidate\\
+\textbf{Initial domain} & Planar elemental carbon, coordination two or three\\
+\textbf{Interface} & Python package and command-line tools\\
+\textbf{Computing} & CPU streaming, independent displacement workers, experimental CUDA; standalone MPI benchmark\\
+\textbf{License} & MIT, with retained third-party notices\\
+\textbf{Repository} & \url{https://github.com/tromer-unb/HuckelTherm}\\
+\end{tabularx}
+\vspace{10mm}
+{\color{navy}\Large\bfseries What you will learn}\par
+Install the tested wheel; run a first force calculation; obtain harmonic and cubic IFCs; compute finite-mesh RTA and LBTE conductivity; interpret quality gates; select appropriate numerical settings; reproduce recorded benchmarks; and contribute without altering the frozen physics.
+\vfill
+\begin{minipage}{\linewidth}
+\small\color{muted}This manual accompanies a research release candidate. The associated methodology manuscript is in preparation. No claim is made of universal accuracy, fully converged conductivity, native conda distribution, or production four-phonon transport.
+\end{minipage}
+\newpage
+\chaptertitle{01 / START HERE}{Installation}
+\textbf{Recommended: Linux, Python 3.13.} The existing reference environment used Python 3.13.9, NumPy 2.5.3, SciPy 1.18.1, ASE 3.29.0, Phonopy 4.7.2 and Phono3py 4.7.0. The prebuilt wheel was validated with already installed dependencies in a separate target. Clean-environment dependency resolution and other platforms remain unqualified.
+\subsection*{A. Pip in a virtual environment}
+\begin{lstlisting}
+git clone https://github.com/tromer-unb/HuckelTherm.git
+cd HuckelTherm
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install dist/huckeltherm-1.0.0rc1-py3-none-any.whl
+huckeltherm --version
+huckeltherm run --help
+\end{lstlisting}
+You may instead install the wheel directly from the raw URL in the repository README. The source install command is \texttt{python -m pip install .}; the newly added source packaging configuration is not independently tested in a fresh environment. No package has been published to PyPI.
+\subsection*{B. Conda / Mamba}
+\begin{lstlisting}
+conda env create -f environment.yml
+conda activate huckeltherm
+python -m pip install dist/huckeltherm-1.0.0rc1-py3-none-any.whl
+\end{lstlisting}
+This creates a Conda environment and installs the wheel via pip. A native conda-forge recipe is not published.
+\subsection*{C. Offline and HPC}
+On a compatible connected machine, download dependency wheels with \texttt{python -m pip download -d wheelhouse dist/huckeltherm-1.0.0rc1-py3-none-any.whl}. Copy the wheelhouse to the cluster and install with \texttt{--no-index --find-links wheelhouse}. If the environment already contains all dependencies, the original smoke test used \texttt{--no-index --no-deps --target /path/to/isolated/install}; add that target to \texttt{PYTHONPATH}. Verify the supplied SHA256 checksum and use \texttt{python -m pip check}.
+\note{Use a supported Python environment and check dependency availability for your platform. Do not use \texttt{--no-deps} unless all scientific dependencies are installed.}
+\newpage
+\chaptertitle{02 / INPUTS}{Prepare a structure}
+The current application domain is planar, elemental carbon. Orient the sheet in the xy plane with the vacuum vector along z. The input can be a CIF or extended XYZ file read by ASE. The CLI sets periodic boundaries in x and y and normalizes the vacuum to 20~\AA. The selected model is immutable; numerical controls are chosen separately.
+\subsection*{Inspect the frozen models}
+\begin{lstlisting}
+huckeltherm models
+huckeltherm classify examples/structures/graphene.extxyz
+huckeltherm force examples/structures/graphene.extxyz \
+    --k 24 24 --backend stream --out runs/force_graphene
+\end{lstlisting}
+The first command prints the exact model JSONs. The second returns the coordination classification. The third writes energy and forces without relaxation. The force command is a useful smoke check, not a test of dynamic stability.
+\subsection*{Model selection}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Model identifier} & \textbf{Domain}\\\midrule
+\texttt{carbon2d\_sp2\_v1} & All atoms have three neighbors within 1.85~\AA; contracted p double-zeta.\\
+\texttt{carbon2d\_sp\_sp2\_v1} & All atoms have degree two or three, with at least one degree two; short-range correction.\\
+Out of domain & Other elements, nonplanar geometry, incompatible coordination.\\
+\bottomrule
+\end{tabularx}
+\subsection*{Numerical inputs}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Argument} & \textbf{Meaning}\\\midrule
+\texttt{--k 24 24} & Primitive-cell electronic sampling, not phonon sampling.\\
+\texttt{--fc2 8 8} & Harmonic supercell repeat factors.\\
+\texttt{--fc3 6 6} & Cubic supercell repeat factors.\\
+\texttt{--q 15 21} & Transport meshes, each square, with one z point.\\
+\texttt{--h2 .001 --h3 .03} & Finite-displacement amplitudes in \AA.\\
+\texttt{--fc3-cutoff 5} & Optional pair cutoff in \AA.\\
+\bottomrule
+\end{tabularx}
+Each component of the primitive electronic mesh must be divisible by the corresponding FC2 and FC3 supercell repeat factor. For instance, 24/8=3 and 24/6=4. An input geometry from DFT is not necessarily stationary in the EHT energy surface; enable relaxation for a new CIF. Use \texttt{--no-relax} only with a previously equilibrated model geometry.
+\newpage
+\chaptertitle{03 / WORKFLOW}{Graphene: from forces to BTE}
+Run from the repository root with the installed wheel. Independent workers benefit from limiting BLAS threads to one. For each command, choose a new output directory.
+\begin{lstlisting}
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+huckeltherm run examples/structures/graphene.extxyz \
+  --no-relax --harmonic-only --k 24 24 \
+  --fc2 8 8 --fc3 6 6 --q 15 21 31 \
+  --workers 4 --out runs/graphene_harmonic
+\end{lstlisting}
+Inspect the signed frequencies and near-$\Gamma$ diagnostics before starting anharmonic work.
+\begin{lstlisting}
+huckeltherm run examples/structures/graphene.extxyz \
+  --no-relax --k 24 24 --fc2 8 8 --fc3 6 6 \
+  --q 15 --temperature 300 --method both \
+  --workers 8 --out runs/graphene_q15
+\end{lstlisting}
+This is the installed-package graphene validation setup. The archived RC run at 300 K yielded:
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Method & $\kappa_{xx}$ & $\kappa_{yy}$\\\midrule
+RTA & 609.46 & 609.46\\
+LBTE & 2588.09 & 2588.09\\
+\bottomrule
+\end{tabular}
+\end{center}
+Units: W m$^{-1}$ K$^{-1}$, thickness 3.35~\AA. The collision check passed. These are finite-mesh estimates; exact reproduction depends on numerical libraries. The q15 result is not a converged bulk-limit conductivity.
+\subsection*{Temperature and mesh studies}
+\begin{lstlisting}
+huckeltherm run examples/structures/graphene.extxyz \
+  --no-relax --k 24 24 --fc2 8 8 --fc3 6 6 \
+  --q 15 21 --temperature 200 300 500 \
+  --method both --workers 4 --out runs/graphene_T
+\end{lstlisting}
+For a new structure, replace the example path with your CIF and omit \texttt{--no-relax}. The generic relaxation must satisfy equilibrium and topology checks. Increase numerical ranges and meshes systematically; never fit to the desired conductivity.
+\newpage
+\chaptertitle{04 / APPLICATIONS}{Mixed-coordinate carbon}
+The mixed model includes the fixed short-range correction. Gamma-graphyne and CEY demonstrate the importance of harmonic and cubic interaction ranges. The commands below match key archived numerical settings, but these complete installed CLI runs have not been independently replayed. The original research workflows also used specialized relaxation and range checks.
+\subsection*{Gamma-graphyne}
+\begin{lstlisting}
+huckeltherm run examples/structures/gamma.extxyz \
+  --no-relax --k 12 12 --fc2 6 6 --fc3 3 3 \
+  --h2 .0005 --h3 .015 --fc3-cutoff 5 \
+  --q 11 15 21 --workers 4 --out runs/gamma
+\end{lstlisting}
+\subsection*{CEY}
+\begin{lstlisting}
+huckeltherm run examples/structures/cey.extxyz \
+  --no-relax --k 24 24 --fc2 8 8 --fc3 3 3 \
+  --h2 .0005 --h3 .015 --fc3-cutoff 5 \
+  --q 11 15 21 --workers 4 --out runs/cey
+\end{lstlisting}
+Start with \texttt{--harmonic-only} for CEY. FC2 8$\times$8 contains 1,280 atoms; allocate memory accordingly and do not blindly increase worker count. The original CEY n6 FC2 had unstable in-plane modes; n8 passed the tested meshes through q41, with a small near-$\Gamma$ residual. FC3 n2 did not yield a valid tetrahedron LBTE; n3 produced accepted q11, q15 and q21 solutions.
+\subsection*{Selected research reference results}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Material & RTA mean, q21 & LBTE mean & LBTE q\\\midrule
+Graphene & 617.52 & 3126.27 & 21\\
+Octagraphene & 246.86 & 494.44 & 21\\
+Biphenylene & 232.67 & 429.48 & 21\\
+Phagraphene & 157.96 & 299.63 & 15\\
+$\gamma$-graphyne & 32.99 & 52.56 & 21\\
+CEY & 10.44 & 17.47 & 21\\
+\bottomrule
+\end{tabularx}
+\smallskip
+These are the mean of the two in-plane diagonal components at 300 K. Phagraphene q21 and biphenylene q31 LBTE failed collision diagnostics and are not accepted. A larger mesh is not automatically more reliable.
+\newpage
+\chaptertitle{05 / PHYSICS}{Energy, forces and fitting}
+The nonorthogonal Hamiltonian is constructed from Slater orbitals. For $i\ne j$, the weighted Wolfsberg--Helmholtz form is
+\[
+H_{ij}=S_{ij}\frac{\epsilon_i+\epsilon_j}{2}
+[K+\Delta_{ij}^{2}+(1-K)\Delta_{ij}^{4}],\qquad
+\Delta_{ij}=\frac{\epsilon_i-\epsilon_j}{\epsilon_i+\epsilon_j}.
+\]
+Solve $H(\mathbf{k})C(\mathbf{k})=S(\mathbf{k})C(\mathbf{k})\epsilon(\mathbf{k})$. On-site diagonals are $\epsilon_i$. The occupied electronic free energy uses a fixed 0.05 eV smearing. The mechanical energy includes overlap-norm repulsion and, where selected, a short-range quartic correction:
+\[
+E=F_{\mathrm{el}}+\frac{A}{2}\sum_{i,j,\mathbf R}\|S_{ij}(\mathbf R)\|_F^2
++\frac{B}{2}\sum_{i,j,\mathbf R}\max(r_0-r_{ij\mathbf R},0)^4.
+\]
+Exclude self pairs at zero translation; the last term is absent for sp$^2$. The generalized eigenvalue derivative contains $C^\dagger(\partial H-\epsilon\,\partial S)C$. Forces include the repulsive derivative; overlap derivatives use tabulated overlap blocks and a central 10$^{-4}$ \AA\ step.
+\subsection*{Parameter adjustment and release policy}
+Existing PBE/SIESTA bands inform electronic optimization. The p-DZ family uses graphene, octagraphene and biphenylene; CMA-ES/Nelder--Mead with a selected-band and gap loss plus regularization. The repulsion $A$ follows structural stationarity: minimize $\|y+Ax\|^2$, yielding $A=-x\cdot y/(x\cdot x)$, with strain derivatives $x$ and $y$. The mixed model's $B$ was calibrated to a symmetric graphyne displacement. No DFT force or conductivity labels were fitted.
+
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Parameter & sp$^2$ & mixed\\\midrule
+$E_s$, $E_p$ (eV) & $-14.947970,\ -12.219036$ & $-13.190199,\ -9.431812$\\
+$K$ & 2.794483 & 3.224016\\
+$\zeta_s$ & 2.731925 & 2.634063\\
+$\zeta_{p1}$, $\zeta_{p2}$ & 2.272368, 0.853153 & 2.038489, ---\\
+p radial ratio & 0.122073 & ---\\
+$A$ (eV) & 24.694267 & 22.1\\
+$B$ (eV/\AA$^4$), $r_0$ (\AA) & --- & 1389.076711, 1.35\\
+\bottomrule
+\end{tabularx}
+\note{Values here are rounded. Exact JSON files and overlap tables are bundled and hash-checked. RC1 does not accept arbitrary parameter files; new models require versioned fitting, compatible tables and independent validation. See \href{https://github.com/tromer-unb/yaehmop-bandfit}{BandFit} and \href{https://github.com/tromer-unb/PyYAeHMOP}{PyYAeHMOP}.}
+\newpage
+\chaptertitle{06 / DIAGNOSTICS}{Interpret the results}
+The code calculates IFC2/IFC3 via finite displacements and delegates to Phonopy/Phono3py. Within RTA,
+\[
+\kappa_{\alpha\beta}=\frac{1}{V}\sum_\lambda C_\lambda v_{\lambda\alpha}v_{\lambda\beta}\tau_\lambda,
+\qquad \tau_\lambda=(4\pi\gamma_\lambda)^{-1}.
+\]
+Direct LBTE treats mode coupling. All reported 2D conductivities use the chosen effective thickness; sheet conductance in W/K is also available. No isotope, boundary, defect, electronic or four-phonon contribution is included.
+\subsection*{Files to inspect}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+File & Content\\\midrule
+\texttt{report.json} & Status, model, parameters, meshes, diagnostics and tensors.\\
+\texttt{relaxed.extxyz} & Geometry used when equilibrium gate passes.\\
+\texttt{fc2.npy}, \texttt{fc3.npy} & Force constants; solver YAML and displaced forces also saved.\\
+\texttt{harmonic\_qN.npz} & Signed frequencies, DOS, heat capacity, polarization.\\
+\texttt{rta\_qN.npz} & Mode frequencies, weights, velocities, linewidth, lifetime, conductivity; N/U where available.\\
+\bottomrule
+\end{tabularx}
+\subsection*{Acceptance gates}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Check & Action\\\midrule
+Relaxation & Max force $>10^{-5}$ eV/\AA\ or stress $>0.005$ N/m stops. Fixed geometry force $>10^{-4}$ eV/\AA\ stops.\\
+Topology & Coordination changes stop the workflow.\\
+Non-$\Gamma$ modes & Nonpositive frequencies exclude that mesh; never clip.\\
+Near $\Gamma$ & Below $-10^{-3}$ THz stops transport; below $-10^{-4}$ THz warns.\\
+LBTE collision & Eigenvalue below $-10^{-8}$ marks solution invalid.\\
+\bottomrule
+\end{tabularx}
+\begin{lstlisting}[language=Python]
+import json
+r = json.load(open("runs/graphene_q15/report.json"))
+print(r["status"], r.get("near_Gamma_min_THz"))
+for row in r["results"]:
+    if row["method"] == "lbte" and not row["valid_collision"]:
+        continue
+    print(row["q"], row["method"], row["kappa_W_mK"])
+\end{lstlisting}
+\note{A process can finish normally with a rejected status. Inspect the report and mesh sensitivity; do not equate successful exit with scientific validation.}
+\newpage
+\chaptertitle{07 / COMPUTING}{CPU, GPU and MPI}
+\textbf{CPU:} \texttt{stream} is the default low-memory backend. \texttt{reference} is retained for comparisons. Set thread limits when using multiple processes. Dense diagonalization remains cubic in the number of orbitals; 5,000 atoms refers to a force evaluation, not a full BTE calculation for a 5,000-atom primitive cell.
+\subsection*{CUDA (experimental hybrid backend)}
+A compatible NVIDIA driver, CUDA runtime and cuSOLVER shared libraries are required. The FP64 generalized eigenproblem runs on the GPU; assembly and remaining steps still use CPU. No CuPy is required. There is no silent CPU fallback.
+\begin{lstlisting}
+huckeltherm force examples/structures/graphene.extxyz \
+  --backend cuda --out runs/gpu_force
+\end{lstlisting}
+For transport, use \texttt{--backend cuda --workers 1}. Full installed CUDA BTE has not yet been independently qualified. A force test was validated on RTX 3060 12 GB through 3,200 atoms.
+\subsection*{MPI (standalone research benchmark)}
+The adapted MPI scripts distribute deterministic independent configurations using Open MPI and shared storage. They do not implement a distributed eigensolver or integrate MPI into the ordinary BTE CLI.
+\begin{lstlisting}
+mkdir -p runs/mpi/mpi_4
+mpirun -np 4 python research/mpi/mpi_tasks.py runs/mpi/mpi_4 8 16
+python research/mpi/mpi_collect.py runs/mpi/mpi_4 4 16 0
+\end{lstlisting}
+Replace 0 by the measured wall time for a timing report. Use allocated cores and shared filesystem on clusters. The adapted script has not been independently replayed; archived results came from the original research scripts.
+\subsection*{Evidence, not universal speed claims}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Test & Reference & Optimized\\\midrule
+1,152 atoms, CPU4 wall (s) & 72.18 & 11.13\\
+1,152 atoms, peak RAM (MiB) & 7123 & 1070\\
+3,200 atoms, CPU4 vs hybrid (s) & 438.82 & 193.20\\
+\bottomrule
+\end{tabularx}
+The 98-atom FC3 timings are 62.42 s at cutoff 5~\AA\ and 149.69 s at the ninth distinct radial shell, eight CPU cores. Ouyang et al. report 5.5 days on 40 cores for DFT and five minutes on ten cores for MLP. These are contextual cross-study comparisons, not matched hardware, tolerance or accuracy.
+\newpage
+\chaptertitle{08 / REPRODUCIBILITY}{Troubleshooting and contributing}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Issue & Recommended action\\\midrule
+Dependencies & Inspect Python version and run \texttt{python -m pip check}; use an isolated environment.\\
+Coordination & Verify elemental carbon, xy orientation and nearest-neighbor distances.\\
+Relaxation fails & Refine the structural stationary point and electronic mesh. Do not bypass equilibrium checks.\\
+Imaginary modes & Check FC2 range, force precision, displacement and stress. Preserve signed frequencies.\\
+Invalid collision & Refine FC3 range and harmonic mesh; report RTA separately.\\
+High memory & Lower workers, use streaming, start harmonic-only; inspect actual allocations.\\
+CUDA failure & Verify driver and cuSOLVER visibility, or explicitly select CPU.\\
+Output collision & Choose a fresh directory; do not overwrite results.\\
+\bottomrule
+\end{tabularx}
+\subsection*{Development workflow}
+Use \texttt{main} for reviewed releases, \texttt{develop} for integration, and short-lived \texttt{feature/} or \texttt{fix/} branches. Open a pull request describing numerical and physical impact. Preserve original evidence and model hashes. All tests run locally or on authorized research resources. No automatic GitHub workflows are installed. Never commit raw large IFCs or confidential data.
+\subsection*{Key references}
+\small
+R. Hoffmann, \textit{J. Chem. Phys.} \textbf{39}, 1397 (1963), \href{https://doi.org/10.1063/1.1734456}{10.1063/1.1734456}.\\
+A. Togo and I. Tanaka, \textit{Scr. Mater.} \textbf{108}, 1 (2015), \href{https://doi.org/10.1016/j.scriptamat.2015.07.021}{10.1016/j.scriptamat.2015.07.021}.\\
+A. Togo, L. Chaput and I. Tanaka, \textit{Phys. Rev. B} \textbf{91}, 094306 (2015), \href{https://doi.org/10.1103/PhysRevB.91.094306}{10.1103/PhysRevB.91.094306}.\\
+L. Chaput, \textit{Phys. Rev. Lett.} \textbf{110}, 265506 (2013), \href{https://doi.org/10.1103/PhysRevLett.110.265506}{10.1103/PhysRevLett.110.265506}.\\
+Y. Ouyang et al., \textit{Chin. Phys. Lett.} \textbf{37}, 126301 (2020), \href{https://doi.org/10.1088/0256-307X/37/12/126301}{10.1088/0256-307X/37/12/126301}.
+\normalsize
+
+Cite the exact software version and relevant methodology papers. The HuckelTherm, PyYAeHMOP and BandFit manuscripts are in preparation; definitive citations will be added after publication. See the repository for the full reference list, license and third-party notices.
+\vfill
+\textcolor{teal}{\rule{\linewidth}{1pt}}\par
+\textbf{Repository:} \url{https://github.com/tromer-unb/HuckelTherm}
+\end{document}
+

@@ -1,0 +1,16 @@
+{
+  "model_files": {
+    "huckeltherm_v1/models/carbon2d_sp2_v1.json": "b6ab2aac6b6705451e2390fbc1e06f9e7e49b081a20863d868ba0265ced55594",
+    "huckeltherm_v1/models/carbon2d_sp_sp2_v1.json": "b948c4a1109bf58eccb35ad6e152da0b871bad93931904415cd243dc34084e1a"
+  },
+  "reference_source_sha256": {
+    "autonomous2d/param_eht.py": "d9ffaaab41b4b03eb404a42787942b5a283bc29df2b4b4a89e6a9a8b8eb448c9",
+    "autonomous2d/thermal.py": "18176e8f829f425c8be898723ec6c0796713d769b3d5cd6595d93199975635e7",
+    "../transfer/general.py": "425a5800a3861e64f2731102f207e6432626a7302cd9dbb6fed042ca4702be6e",
+    "carbon.py": "e8dfbb20c61db08ecfbc663e07c03f865c5067d747f577a735798855d75e5382",
+    "short_range.py": "d9d9b537ecf38ed55462444900802c4e1f1ba4c63638fb3d1816fd5620b1f79d",
+    "safe_neighbors_v2.py": "e683a7d26fede5b81068ab5cffbea9144fe38d34b62893e4d6238a95cc8c082f"
+  },
+  "selection_rule": "Proposed fixed classification before transport: planar elemental carbon, all atoms degree 3 at 1.85 A -> sp2; degrees 2 and 3 only -> sp/sp2. Other coordination or ambiguous topology out of domain. No fit to kappa.",
+  "notes": "Physics freeze only; numerical meshes and supercells converge independently. No DFT force or kappa training. Not a published package."
+}

@@ -1,0 +1,21 @@
+{
+  "status": "complete",
+  "atoms": 98,
+  "k": [
+    4,
+    4,
+    1
+  ],
+  "effective_primitive_k": 28,
+  "h3": 0.03,
+  "cutoff_A": 6.36110293144305,
+  "ninth_shell_A": 6.201975840577843,
+  "tenth_shell_A": 6.520230022308257,
+  "workers": 8,
+  "host": "LCCMat-8",
+  "configs": 238,
+  "note": "Matched atom count and ninth distinct radial shell, not identical DFT setup or a new converged thermal result. Distinct-shell interpretation reported explicitly.",
+  "completed": 220,
+  "force_wall_seconds": 130.27995304198703,
+  "reconstruction_seconds": 19.40765214205021
+}

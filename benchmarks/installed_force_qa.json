@@ -1,0 +1,49 @@
+{
+  "version": "1.0.0rc1",
+  "module": "<research-root>/__init__.py",
+  "results": [
+    {
+      "material": "graphene",
+      "model": "carbon2d_sp2_v1",
+      "backend": "reference",
+      "energy_error_eV_atom": 0.0,
+      "force_error_eV_A": 7.688443631748143e-12
+    },
+    {
+      "material": "graphene",
+      "model": "carbon2d_sp2_v1",
+      "backend": "stream",
+      "energy_error_eV_atom": 0.0,
+      "force_error_eV_A": 7.684162334209432e-12
+    },
+    {
+      "material": "gamma",
+      "model": "carbon2d_sp_sp2_v1",
+      "backend": "reference",
+      "energy_error_eV_atom": 9.473903143468002e-15,
+      "force_error_eV_A": 1.36605830813874e-11
+    },
+    {
+      "material": "gamma",
+      "model": "carbon2d_sp_sp2_v1",
+      "backend": "stream",
+      "energy_error_eV_atom": 9.473903143468002e-15,
+      "force_error_eV_A": 1.3660590020281305e-11
+    },
+    {
+      "material": "cey",
+      "model": "carbon2d_sp_sp2_v1",
+      "backend": "reference",
+      "energy_error_eV_atom": 1.1368683772161604e-14,
+      "force_error_eV_A": 1.2644801872241374e-11
+    },
+    {
+      "material": "cey",
+      "model": "carbon2d_sp_sp2_v1",
+      "backend": "stream",
+      "energy_error_eV_atom": 1.1368683772161604e-14,
+      "force_error_eV_A": 1.2662565440635376e-11
+    }
+  ],
+  "status": "complete"
+}
