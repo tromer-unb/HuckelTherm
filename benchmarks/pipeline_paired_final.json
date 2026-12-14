@@ -1,0 +1,96 @@
+{
+  "status": "complete",
+  "source": "electronic2d/pdz_protocols/family_graphene/transport",
+  "FC2": [
+    8,
+    8,
+    1
+  ],
+  "FC3": [
+    6,
+    6,
+    1
+  ],
+  "kmesh": [
+    24,
+    24,
+    1
+  ],
+  "qa": {
+    "fc2_forces": {
+      "configs": 2,
+      "seconds": 9.057494204957038,
+      "max_error": 3.2418945999923565e-14,
+      "rms_error": 9.028423165295832e-15,
+      "max_energy_error_eV_atom": 2.842170943040401e-14,
+      "archive_max_error": 3.5942512854880704e-10
+    },
+    "fc3_forces": {
+      "configs": 374,
+      "seconds": 151.606594478013,
+      "max_error": 3.774016960490095e-14,
+      "rms_error": 7.5145733457046e-15,
+      "max_energy_error_eV_atom": 2.5263741715914672e-14,
+      "archive_max_error": 2.8124905959714397e-08
+    },
+    "fc2": {
+      "max_error": 1.508670965932879e-11,
+      "relative_error": 7.354616709177821e-13
+    },
+    "fc3": {
+      "max_error": 8.65529869997772e-12,
+      "relative_error": 1.0176080748126295e-12
+    },
+    "phonons": {
+      "max_error_THz": 2.9559285878038263e-07,
+      "rms_error_THz": 7.363900037465017e-09
+    }
+  },
+  "results": [
+    {
+      "method": "rta",
+      "q": 15,
+      "kappa": [
+        609.4621815237872,
+        609.4621823286352,
+        0.0,
+        0.0,
+        0.0,
+        1.7797530997499826e-06
+      ],
+      "reference": [
+        609.5694050651957,
+        609.5694058701849,
+        0.0,
+        0.0,
+        0.0,
+        1.7800662146964813e-06
+      ],
+      "inplane_relative_error": 0.00017590046435657627
+    },
+    {
+      "method": "lbte",
+      "q": 15,
+      "kappa": [
+        2588.094723428923,
+        2588.0947268467285,
+        0.0,
+        -1.1425935969808617e-28,
+        -1.1910547111306325e-28,
+        7.5577611551317455e-06
+      ],
+      "reference": [
+        2588.008482584355,
+        2588.0084860020465,
+        0.0,
+        -1.1141079691983524e-28,
+        -1.2460276507749453e-29,
+        7.557509346114435e-06
+      ],
+      "inplane_relative_error": 3.332324648407521e-05,
+      "eig_min": -1.6919997397968277e-16,
+      "negative": 0
+    }
+  ],
+  "note": "Same freshly generated displacement geometries for both backends; archived results separately compared, no tolerance relaxation."
+}

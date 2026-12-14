@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use HuckelTherm, cite this software version and relevant methodology papers. The associated manuscript is in preparation."
+title: "HuckelTherm"
+type: software
+authors:
+  - name: "HuckelTherm contributors"
+version: "1.0.0rc1"
+date-released: 2026-12-14
+repository-code: "https://github.com/tromer-unb/HuckelTherm"
+license: MIT
+keywords:
+  - extended Hückel theory
+  - thermal conductivity
+  - phonons
+  - computational materials science
+

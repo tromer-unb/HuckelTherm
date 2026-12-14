@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "atoms": 98,
+  "k": [
+    4,
+    4,
+    1
+  ],
+  "effective_primitive_k": 28,
+  "h3": 0.03,
+  "cutoff_A": 5.0,
+  "workers": 8,
+  "host": "LCCMat-3",
+  "configs": 162,
+  "note": "Timing only on existing frozen geometry; not identical DFT setup or a new converged thermal result.",
+  "completed": 160,
+  "force_wall_seconds": 45.28229737468064,
+  "reconstruction_seconds": 17.13938212301582
+}

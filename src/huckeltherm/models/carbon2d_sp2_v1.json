@@ -1,0 +1,34 @@
+{
+  "domain": "planar three-coordinate carbon",
+  "electronic": {
+    "Ep": -12.219036,
+    "Es": -14.94797,
+    "K": 2.794482918211961,
+    "coeff": [
+      1.0,
+      0.122073
+    ],
+    "zeta_p": [
+      2.272368,
+      0.853153
+    ],
+    "zeta_s": 2.731925
+  },
+  "numerics": {
+    "cutoff_A": 11,
+    "force_overlap_step_A": 0.0001,
+    "overlap_grid": 521,
+    "smearing_eV": 0.05
+  },
+  "repulsion": {
+    "A_eV": 24.69426698869781,
+    "type": "overlap_norm"
+  },
+  "source": "electronic2d/pdz_protocols/family_graphene/calibration.json",
+  "training_structures": [
+    "graphene",
+    "octagraphene",
+    "bpn"
+  ],
+  "version": "1.0.0"
+}

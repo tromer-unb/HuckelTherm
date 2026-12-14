@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 390" role="img" aria-labelledby="title">
+<title id="title">Measured computational performance: IFC wall times and paired memory</title>
+<rect width="980" height="390" rx="18" fill="#F4F8FA"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#142A40">
+<text x="28" y="37" font-size="20" font-weight="700">98-atom graphene · FC3 wall time</text><text x="28" y="58" font-size="13" fill="#48647A">Reported cross-study times · logarithmic scale</text>
+<g font-size="14" font-weight="600"><text x="28" y="101">DFT · literature</text><text x="28" y="156">MLP · literature</text><text x="28" y="211">HuckelTherm · 9th shell</text><text x="28" y="266">HuckelTherm · 5 Å</text></g>
+<g><rect x="28" y="110" width="412" height="20" rx="4" fill="#698193"/><rect x="28" y="165" width="180" height="20" rx="4" fill="#8CA2AE"/><rect x="28" y="220" width="158" height="20" rx="4" fill="#008C91"/><rect x="28" y="275" width="130" height="20" rx="4" fill="#008C91"/></g>
+<g font-size="15" font-weight="700"><text x="440" y="101" text-anchor="end">5.5 days</text><text x="440" y="156" text-anchor="end">300 s</text><text x="440" y="211" text-anchor="end">149.69 s</text><text x="440" y="266" text-anchor="end">62.42 s</text></g>
+<path d="M478 30V330" stroke="#C2D3DA" stroke-width="2"/>
+<text x="506" y="37" font-size="20" font-weight="700">1,152 atoms · peak RAM</text><text x="506" y="58" font-size="13" fill="#48647A">Paired same-node CPU evaluation · 4 threads</text>
+<text x="506" y="101" font-size="14" font-weight="600">Reference</text><text x="945" y="101" text-anchor="end" font-size="15" font-weight="700">7,123 MiB</text>
+<rect x="506" y="110" width="439" height="28" rx="5" fill="#698193"/>
+<text x="506" y="166" font-size="14" font-weight="600">Streaming</text><text x="945" y="166" text-anchor="end" font-size="15" font-weight="700">1,070 MiB</text>
+<rect x="506" y="175" width="66" height="28" rx="5" fill="#008C91"/>
+<text x="506" y="257" font-size="43" font-weight="700" fill="#008C91">85%</text><text x="506" y="283" font-size="15" font-weight="600">less peak memory</text><text x="733" y="257" font-size="43" font-weight="700" fill="#008C91">6.48×</text><text x="733" y="283" font-size="15" font-weight="600">paired CPU speedup</text>
+<rect x="28" y="337" width="924" height="34" rx="6" fill="#E4EDF1"/><text x="490" y="359" text-anchor="middle" font-size="13">Literature costs are not matched-hardware or equal-accuracy benchmarks. Force evaluation ≠ full BTE.</text></g></svg>

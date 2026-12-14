@@ -1,0 +1,29 @@
+{
+  "calibration": "frozen gamma graphyne ideal structure; zero force along symmetric sp displacement; no kappa fit",
+  "domain": "planar two- and three-coordinate carbon",
+  "electronic": {
+    "Ep": -9.431812309188313,
+    "Es": -13.190198983457268,
+    "K": 3.2240164367812105,
+    "coeff": [
+      1.0
+    ],
+    "zeta_p": [
+      2.0384886384108434
+    ],
+    "zeta_s": 2.634063113636377
+  },
+  "numerics": {
+    "cutoff_A": 11,
+    "force_overlap_step_A": 0.0001,
+    "overlap_grid": 521,
+    "smearing_eV": 0.05
+  },
+  "repulsion": {
+    "A_eV": 22.1,
+    "B_eV_A4": 1389.0767106684443,
+    "r0_A": 1.35,
+    "type": "overlap_norm_plus_short_range"
+  },
+  "version": "1.0.0"
+}
